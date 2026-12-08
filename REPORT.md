@@ -173,8 +173,8 @@ Neon Postgres + Prisma migrations in CI · Lighthouse budget in CI.
 
 ## 9. Submission links
 
-- **GitHub repository:** _added at submission time (see final message / portal entry)_
-- **Live deployment:** _added at submission time_
+- **GitHub repository:** https://github.com/priyansh-0304/cynbit-project-blueprint
+- **Live deployment:** https://cynbit-project-blueprint-green.vercel.app
 - **Run it:** `npm install && npm run dev` — no env vars required for the demo.
 
 ## Appendix — file map
