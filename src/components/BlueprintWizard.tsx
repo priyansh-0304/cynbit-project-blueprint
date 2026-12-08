@@ -269,17 +269,29 @@ export default function BlueprintWizard({ initialService }: { initialService: Se
 
               <div>
                 <label htmlFor="goal" className="text-sm font-medium text-[#2f3a3b]">What outcome are you aiming for?</label>
-                <select
-                  id="goal"
-                  value={form.goal}
-                  onChange={(e) => set("goal", e.target.value as FormState["goal"])}
-                  className={inputCls}
-                >
-                  <option value="">Select an outcome…</option>
-                  {GOALS.map((g) => (
-                    <option key={g} value={g}>{GOAL_LABELS[g]}</option>
-                  ))}
-                </select>
+                <div className="relative mt-1 max-w-md">
+                  <select
+                    id="goal"
+                    value={form.goal}
+                    onChange={(e) => set("goal", e.target.value as FormState["goal"])}
+                    className="w-full appearance-none rounded-md border border-[#aebfbf] bg-[#eef3f3] py-2.5 pr-10 pl-3 text-[#181c1d] focus:border-[#006067]"
+                  >
+                    <option value="">Select an outcome…</option>
+                    {GOALS.map((g) => (
+                      <option key={g} value={g}>{GOAL_LABELS[g]}</option>
+                    ))}
+                  </select>
+                  <svg
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#006067]"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="m6 9 6 6 6-6" />
+                  </svg>
+                </div>
                 {errors.goal && <p className={errCls}>{errors.goal}</p>}
               </div>
             </>
