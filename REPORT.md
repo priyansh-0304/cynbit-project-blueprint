@@ -45,7 +45,7 @@ server-side validation, a pure scoring engine, persistence, and two follow-on vi
 | `/` | Landing: before/after audit, service cards that deep-link with prefill, lifecycle, architecture summary |
 | `/blueprint?service=ai-automation` | 4-step wizard · per-step validation · honeypot anti-spam |
 | `/success/CYB-XXXXXX` | Shareable blueprint result (fetches the stored record) |
-| `/admin` | Qualified leads inbox (scored, tiered, sortable by submission) |
+| `/admin` | Qualified leads inbox (scored, tiered, sorted newest-first) |
 | `POST /api/blueprint` | Validate → score → persist → return reference + blueprint |
 | `GET /api/blueprint/[ref]` | Fetch one stored blueprint |
 | `GET /api/blueprint` | List leads (optional `x-admin-key` guard via `ADMIN_KEY`) |
@@ -60,7 +60,7 @@ server-side validation, a pure scoring engine, persistence, and two follow-on vi
 | Business logic | **Pure deterministic engine** (`src/lib/engine.ts`) | No external AI API/key required; fully unit-testable; explainable to a client (“complexity 63/100 because…”) — see §4.2 |
 | Persistence | **Prisma 7 + Postgres** (`@prisma/adapter-pg`) with a demo fallback store | Production-correct schema (`prisma/schema.prisma`, `Lead` model); when `DATABASE_URL` is unset the identical store API falls back to a JSON file locally / in-memory on serverless, so the live demo can never 500 over missing DB provisioning. Trade-off documented in §7 |
 | Tests | **Vitest** | Fast node-environment unit tests for the engine |
-| Hosting target | **Vercel** | Zero-config Next.js deploys, free tier, env-var based config (`DATABASE_URL`, `ADMIN_KEY`) |
+| Hosting target | **Vercel** | Free-tier Next.js deploy; build command `npx prisma generate && npm run build` (Prisma 7 client has no auto-generate postinstall, so a fresh clone must generate before type-checking); env-var based config (`DATABASE_URL`, `ADMIN_KEY`), none required for the demo |
 
 Alternatives considered: a careers filter explorer (easier, lower business impact), an ROI
 calculator (mostly front-end), and an LLM-generated blueprint (needs API keys, non-deterministic,
@@ -86,9 +86,9 @@ fetching in an async IIFE with cancellation.
 4. **Review** — summary grid → submit.
 
 Per-step Zod validation blocks progress with inline errors; step changes move focus to the
-heading (`aria-live` region + `tabIndex=-1`); all iconography is text/emoji-free markup with
-real labels (directly addressing audit finding #5); skip-to-content link and visible
-`:focus-visible` rings are included.
+heading (`aria-live` region + `tabIndex=-1`); no icon-font ligatures anywhere — real labels
+and inline SVG/text symbols only (directly addressing audit finding #5); skip-to-content
+link and visible `:focus-visible` rings are included.
 
 ### 4.2 Blueprint engine (`generateBlueprint`, pure function)
 
@@ -117,7 +117,10 @@ URL in production needs zero code changes (plus `prisma migrate deploy`).
 
 ## 5. Results & verification (evidence)
 
-All checks run against a production build (`npm run build`) served locally:
+All checks run against a production build (`npm run build`) served locally, then re-verified
+against the live Vercel deployment (pages HTTP 200; live `POST` returned 201 and the stored
+blueprint was retrievable). Local example references below (e.g. `CYB-299F05`) come from the
+demo fallback store and are ephemeral — they may not resolve after a redeploy/cold start:
 
 | Check | Result |
 |---|---|
@@ -125,9 +128,10 @@ All checks run against a production build (`npm run build`) served locally:
 | Lint (`npm run lint`) | **Clean** (0 errors/warnings) |
 | Production build | **Passes** — routes: `/` ○, `/admin` ○, `/blueprint` ◐, `/success/[ref]` ◐, `/api/blueprint` ƒ, `/api/blueprint/[ref]` ƒ |
 | Invalid submission | `422` with per-field issues (`details`, `name`, `email`) |
-| Valid submission | `201`, reference `CYB-299F05` → Growth tier, complexity **63/100**, **8–13 weeks**, AI stack + 6 phases |
-| Retrieval | `GET /api/blueprint/CYB-299F05` returns the stored record; `GET /api/blueprint` lists it (`storage: demo-file`) |
-| Pages | `/`, `/blueprint?service=ai-automation`, `/success/CYB-299F05`, `/admin` all HTTP 200 |
+| Valid submission (local) | `201`, reference `CYB-299F05` → Growth tier, complexity **63/100**, **8–13 weeks**, AI stack + 6 phases |
+| Retrieval (local) | `GET /api/blueprint/CYB-299F05` returns the stored record; `GET /api/blueprint` lists it (`storage: demo-file`) |
+| Pages | `/`, `/blueprint?service=ai-automation`, `/success/[ref]`, `/admin` all HTTP 200 |
+| Live deployment (Vercel) | Same checks pass on the public URL — pages 200, live `POST` 201 with retrieval on `/success/[ref]` |
 
 Example request:
 
@@ -137,7 +141,7 @@ curl -X POST $URL/api/blueprint -H 'Content-Type: application/json' -d '{
   "budget":"2L-5L","timeline":"standard",
   "details":"We need an AI agent to handle order tracking and refunds on WhatsApp…",
   "name":"Priyansh Arora","email":"priyansh@example.com","company":"Demo Retail"}'
-# → 201 { "reference":"CYB-299F05", "blueprint": { "tier":"Growth", "complexityScore":63, … } }
+# → 201 { "reference":"CYB-XXXXXX", "blueprint": { "tier":"Growth", "complexityScore":63, … } }
 ```
 
 **Business result vs the current form:** the same visitor intent now produces, in one
@@ -149,7 +153,8 @@ message that sales must re-qualify from scratch.
 
 Semantic landmarks + skip link; labelled controls and `fieldset/legend` radio groups;
 inline errors tied to fields; focus management on step change; complexity conveyed as text
-*and* bar (never colour alone); solid-colour palette with high-contrast amber-on-ink;
+*and* bar (never colour alone); Cynbit brand palette sampled from cynbit.in's own CSS
+variables — deep teal (`#006067`) on light surfaces (`#f7fafa`), ink text (`#181c1d`);
 no icon-font ligatures anywhere in the UI.
 
 ## 7. Limitations & honest trade-offs
@@ -175,7 +180,8 @@ Neon Postgres + Prisma migrations in CI · Lighthouse budget in CI.
 
 - **GitHub repository:** https://github.com/priyansh-0304/cynbit-project-blueprint
 - **Live deployment:** https://cynbit-project-blueprint-green.vercel.app
-- **Run it:** `npm install && npm run dev` — no env vars required for the demo.
+- **Run it:** `npm install && npm run db:generate && npm run dev` (Node 20.9+) — no env vars required for the demo.
+- **Deploy (Vercel):** Framework preset Next.js · Install `npm install` · Build `npx prisma generate && npm run build` · Output directory default (do not override).
 
 ## Appendix — file map
 

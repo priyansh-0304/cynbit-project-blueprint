@@ -2,6 +2,8 @@
 
 **Full Stack Developer Intern assessment · Priyansh Arora · Deadline: Wed, Dec 9, 2026, 10:40 AM**
 
+**Live demo:** https://cynbit-project-blueprint-green.vercel.app
+
 A working prototype that improves [cynbit.in](https://cynbit.in)'s biggest conversion leak: every
 “Inquire” button on the Services page drops visitors on the same generic contact form
 (name, email, optional company, blank message). This app replaces that dead end with a
@@ -22,13 +24,17 @@ and stores the qualified lead behind a small JSON API.
 6. Watch validation: submit the empty form (per-step errors), or call the API with bad
    data (`422` with field issues) — see *API* below.
 
-Sample valid submission (also used in the smoke test, reference `CYB-299F05`):
+Sample valid submission (from local verification, reference `CYB-299F05` — note: demo-store
+references are ephemeral and may not resolve after a redeploy/cold start):
 AI automation, 11–50 staff, ₹2L–5L, standard timeline → **Growth tier, complexity 63/100, 8–13 weeks**.
 
 ## Run locally
 
+Requires Node.js 20.9+ (Next.js 16).
+
 ```bash
 npm install
+npm run db:generate   # generate Prisma client (required before first build on a fresh clone)
 npm run dev        # http://localhost:3000
 ```
 
