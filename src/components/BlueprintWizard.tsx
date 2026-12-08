@@ -87,8 +87,8 @@ function PillGroup<T extends string>({
               <span
                 className={`inline-block rounded-full border px-4 py-2 text-sm transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-[#006067] ${
                   active
-                    ? "border-[#006067] bg-[#006067] font-semibold text-white"
-                    : "border-[#aebfbf] bg-[#131c33] text-[#2f3a3b] hover:border-[#007b83]/60 hover:text-[#006067]"
+                    ? "border-[#006067] bg-[#e9f4f4] font-semibold text-[#004d53]"
+                    : "border-[#aebfbf] bg-white text-[#2f3a3b] hover:border-[#007b83]/60 hover:text-[#006067]"
                 }`}
               >
                 {labels[opt] ?? opt}
@@ -202,7 +202,7 @@ export default function BlueprintWizard({ initialService }: { initialService: Se
             aria-current={i === step ? "step" : undefined}
             className={`rounded-full border px-3 py-1.5 text-xs font-medium ${
               i === step
-                ? "border-[#006067] bg-[#006067] text-white"
+                ? "border-[#006067] bg-[#e9f4f4] font-semibold text-[#004d53]"
                 : i < step
                   ? "border-[#007b83]/60 text-[#007b83]"
                   : "border-[#aebfbf] text-[#3e494a]"
@@ -238,11 +238,21 @@ export default function BlueprintWizard({ initialService }: { initialService: Se
                           className="peer sr-only"
                         />
                         <span
-                          className={`block h-full rounded-xl border p-4 peer-focus-visible:outline-2 peer-focus-visible:outline-[#006067] ${
-                            active ? "border-[#006067] bg-[#1a2440]" : "border-[#aebfbf] bg-[#eef3f3] hover:border-[#007b83]/60"
+                          className={`relative block h-full rounded-xl border p-4 pr-10 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-[#006067] ${
+                            active
+                              ? "border-[#006067] bg-[#e9f4f4] ring-1 ring-[#006067]"
+                              : "border-[#aebfbf] bg-white hover:border-[#007b83]/60"
                           }`}
                         >
-                          <span className="font-semibold">{SERVICE_LABELS[s]}</span>
+                          {active && (
+                            <span
+                              aria-hidden="true"
+                              className="absolute top-3 right-3 flex h-5 w-5 items-center justify-center rounded-full bg-[#006067] text-[11px] font-bold text-white"
+                            >
+                              ✓
+                            </span>
+                          )}
+                          <span className={`font-semibold ${active ? "text-[#004d53]" : ""}`}>{SERVICE_LABELS[s]}</span>
                           <span className="mt-1 block text-sm text-[#3e494a]">
                             {s === "ai-automation" && "Autonomous agents, LLM automation, voice agents"}
                             {s === "software" && "Web & mobile platforms, backend systems, migrations"}
