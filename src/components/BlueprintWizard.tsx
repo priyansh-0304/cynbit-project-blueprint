@@ -70,7 +70,7 @@ function PillGroup<T extends string>({
 }) {
   return (
     <fieldset>
-      <legend className="mb-2 text-sm font-medium text-[#c3cde2]">{legend}</legend>
+      <legend className="mb-2 text-sm font-medium text-[#2f3a3b]">{legend}</legend>
       <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={legend}>
         {options.map((opt) => {
           const active = value === opt;
@@ -85,10 +85,10 @@ function PillGroup<T extends string>({
                 className="peer sr-only"
               />
               <span
-                className={`inline-block rounded-full border px-4 py-2 text-sm transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-amber-400 ${
+                className={`inline-block rounded-full border px-4 py-2 text-sm transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-[#006067] ${
                   active
-                    ? "border-amber-400 bg-amber-400 font-semibold text-[#0b1120]"
-                    : "border-[#33477a] bg-[#131c33] text-[#c3cde2] hover:border-amber-400/60 hover:text-white"
+                    ? "border-[#006067] bg-[#006067] font-semibold text-white"
+                    : "border-[#aebfbf] bg-[#131c33] text-[#2f3a3b] hover:border-[#007b83]/60 hover:text-[#006067]"
                 }`}
               >
                 {labels[opt] ?? opt}
@@ -180,16 +180,16 @@ export default function BlueprintWizard({ initialService }: { initialService: Se
   }
 
   const inputCls =
-    "mt-1 w-full rounded-md border border-[#33477a] bg-[#0d1526] px-3 py-2.5 text-[#e8edf7] placeholder:text-[#64748f] focus:border-amber-400";
-  const errCls = "mt-1 text-sm text-red-300";
+    "mt-1 w-full rounded-md border border-[#aebfbf] bg-[#eef3f3] px-3 py-2.5 text-[#181c1d] placeholder:text-[#6e797a] focus:border-[#006067]";
+  const errCls = "mt-1 text-sm text-red-700";
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <p className="font-mono text-xs tracking-widest text-amber-400 uppercase">Guided scoping — replaces the generic contact form</p>
+      <p className="font-mono text-xs tracking-widest text-[#986400] uppercase">Guided scoping — replaces the generic contact form</p>
       <h1 ref={headingRef} tabIndex={-1} className="mt-2 text-3xl font-bold tracking-tight outline-none sm:text-4xl">
         Build your project blueprint
       </h1>
-      <p className="mt-3 text-[#aebad2]">
+      <p className="mt-3 text-[#3e494a]">
         Four short steps. You get an instant, realistic blueprint — recommended approach, timeline
         range and next steps — instead of a blank “we will get back to you” form.
       </p>
@@ -202,10 +202,10 @@ export default function BlueprintWizard({ initialService }: { initialService: Se
             aria-current={i === step ? "step" : undefined}
             className={`rounded-full border px-3 py-1.5 text-xs font-medium ${
               i === step
-                ? "border-amber-400 bg-amber-400 text-[#0b1120]"
+                ? "border-[#006067] bg-[#006067] text-white"
                 : i < step
-                  ? "border-teal-400/60 text-teal-300"
-                  : "border-[#33477a] text-[#94a3c0]"
+                  ? "border-[#007b83]/60 text-[#007b83]"
+                  : "border-[#aebfbf] text-[#3e494a]"
             }`}
           >
             {i + 1}. {title}
@@ -213,17 +213,17 @@ export default function BlueprintWizard({ initialService }: { initialService: Se
         ))}
       </ol>
 
-      <div className="mt-6 rounded-2xl border border-[#263355] bg-[#111a2e] p-5 sm:p-8" aria-live="polite">
+      <div className="mt-6 rounded-2xl border border-[#d3dede] bg-white p-5 sm:p-8" aria-live="polite">
         <h2 tabIndex={-1} ref={step === 0 ? undefined : undefined} className="text-xl font-semibold outline-none">
           {STEP_TITLES[step]}
         </h2>
-        <p className="mt-1 text-sm text-[#94a3c0]">{STEP_HINTS[step]}</p>
+        <p className="mt-1 text-sm text-[#3e494a]">{STEP_HINTS[step]}</p>
 
         <div className="mt-6 space-y-6">
           {step === 0 && (
             <>
               <fieldset>
-                <legend className="mb-3 text-sm font-medium text-[#c3cde2]">Which service best fits your project?</legend>
+                <legend className="mb-3 text-sm font-medium text-[#2f3a3b]">Which service best fits your project?</legend>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {SERVICES.map((s) => {
                     const active = form.service === s;
@@ -238,12 +238,12 @@ export default function BlueprintWizard({ initialService }: { initialService: Se
                           className="peer sr-only"
                         />
                         <span
-                          className={`block h-full rounded-xl border p-4 peer-focus-visible:outline-2 peer-focus-visible:outline-amber-400 ${
-                            active ? "border-amber-400 bg-[#1a2440]" : "border-[#33477a] bg-[#0d1526] hover:border-amber-400/60"
+                          className={`block h-full rounded-xl border p-4 peer-focus-visible:outline-2 peer-focus-visible:outline-[#006067] ${
+                            active ? "border-[#006067] bg-[#1a2440]" : "border-[#aebfbf] bg-[#eef3f3] hover:border-[#007b83]/60"
                           }`}
                         >
                           <span className="font-semibold">{SERVICE_LABELS[s]}</span>
-                          <span className="mt-1 block text-sm text-[#94a3c0]">
+                          <span className="mt-1 block text-sm text-[#3e494a]">
                             {s === "ai-automation" && "Autonomous agents, LLM automation, voice agents"}
                             {s === "software" && "Web & mobile platforms, backend systems, migrations"}
                             {s === "cloud" && "AWS/Azure foundations, zero-trust, 99.9% uptime"}
@@ -258,7 +258,7 @@ export default function BlueprintWizard({ initialService }: { initialService: Se
               </fieldset>
 
               <div>
-                <label htmlFor="goal" className="text-sm font-medium text-[#c3cde2]">What outcome are you aiming for?</label>
+                <label htmlFor="goal" className="text-sm font-medium text-[#2f3a3b]">What outcome are you aiming for?</label>
                 <select
                   id="goal"
                   value={form.goal}
@@ -289,8 +289,8 @@ export default function BlueprintWizard({ initialService }: { initialService: Se
           {step === 2 && (
             <>
               <div>
-                <label htmlFor="details" className="text-sm font-medium text-[#c3cde2]">
-                  Describe the project <span className="text-[#94a3c0]">(minimum 20 characters)</span>
+                <label htmlFor="details" className="text-sm font-medium text-[#2f3a3b]">
+                  Describe the project <span className="text-[#3e494a]">(minimum 20 characters)</span>
                 </label>
                 <textarea
                   id="details"
@@ -301,27 +301,27 @@ export default function BlueprintWizard({ initialService }: { initialService: Se
                   className={inputCls}
                   aria-describedby={errors.details ? "details-error" : "details-hint"}
                 />
-                <p id="details-hint" className="mt-1 text-xs text-[#64748f]">{form.details.trim().length} / 20 minimum characters</p>
+                <p id="details-hint" className="mt-1 text-xs text-[#6e797a]">{form.details.trim().length} / 20 minimum characters</p>
                 {errors.details && <p id="details-error" className={errCls}>{errors.details}</p>}
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="name" className="text-sm font-medium text-[#c3cde2]">Full name *</label>
+                  <label htmlFor="name" className="text-sm font-medium text-[#2f3a3b]">Full name *</label>
                   <input id="name" autoComplete="name" value={form.name} onChange={(e) => set("name", e.target.value)} className={inputCls} />
                   {errors.name && <p className={errCls}>{errors.name}</p>}
                 </div>
                 <div>
-                  <label htmlFor="email" className="text-sm font-medium text-[#c3cde2]">Work email *</label>
+                  <label htmlFor="email" className="text-sm font-medium text-[#2f3a3b]">Work email *</label>
                   <input id="email" type="email" autoComplete="email" value={form.email} onChange={(e) => set("email", e.target.value)} className={inputCls} />
                   {errors.email && <p className={errCls}>{errors.email}</p>}
                 </div>
                 <div>
-                  <label htmlFor="company" className="text-sm font-medium text-[#c3cde2]">Company <span className="text-[#94a3c0]">(optional)</span></label>
+                  <label htmlFor="company" className="text-sm font-medium text-[#2f3a3b]">Company <span className="text-[#3e494a]">(optional)</span></label>
                   <input id="company" autoComplete="organization" value={form.company} onChange={(e) => set("company", e.target.value)} className={inputCls} />
                 </div>
                 <div>
-                  <label htmlFor="industry" className="text-sm font-medium text-[#c3cde2]">Industry <span className="text-[#94a3c0]">(optional)</span></label>
+                  <label htmlFor="industry" className="text-sm font-medium text-[#2f3a3b]">Industry <span className="text-[#3e494a]">(optional)</span></label>
                   <input id="industry" value={form.industry} onChange={(e) => set("industry", e.target.value)} placeholder="Retail, EdTech, Healthcare…" className={inputCls} />
                 </div>
               </div>
@@ -348,13 +348,13 @@ export default function BlueprintWizard({ initialService }: { initialService: Se
                 ["Email", form.email || "—"],
                 ["Company", form.company || "—"],
               ].map(([k, v]) => (
-                <div key={k} className="rounded-lg border border-[#263355] bg-[#0d1526] px-4 py-3">
-                  <dt className="text-xs tracking-wide text-[#64748f] uppercase">{k}</dt>
+                <div key={k} className="rounded-lg border border-[#d3dede] bg-[#eef3f3] px-4 py-3">
+                  <dt className="text-xs tracking-wide text-[#6e797a] uppercase">{k}</dt>
                   <dd className="mt-0.5 font-medium">{v}</dd>
                 </div>
               ))}
-              <div className="rounded-lg border border-[#263355] bg-[#0d1526] px-4 py-3 sm:col-span-2">
-                <dt className="text-xs tracking-wide text-[#64748f] uppercase">Project details</dt>
+              <div className="rounded-lg border border-[#d3dede] bg-[#eef3f3] px-4 py-3 sm:col-span-2">
+                <dt className="text-xs tracking-wide text-[#6e797a] uppercase">Project details</dt>
                 <dd className="mt-0.5 whitespace-pre-line">{form.details}</dd>
               </div>
             </dl>
@@ -362,7 +362,7 @@ export default function BlueprintWizard({ initialService }: { initialService: Se
         </div>
 
         {serverError && (
-          <p role="alert" className="mt-6 rounded-md border border-red-400/50 bg-red-950/40 px-4 py-3 text-sm text-red-200">
+          <p role="alert" className="mt-6 rounded-md border border-red-400/50 bg-red-50 px-4 py-3 text-sm text-red-800">
             {serverError}
           </p>
         )}
@@ -372,7 +372,7 @@ export default function BlueprintWizard({ initialService }: { initialService: Se
             type="button"
             onClick={back}
             disabled={step === 0 || submitting}
-            className="rounded-md border border-[#33477a] px-5 py-2.5 text-sm font-medium text-[#c3cde2] hover:border-amber-400/60 disabled:opacity-40"
+            className="rounded-md border border-[#aebfbf] px-5 py-2.5 text-sm font-medium text-[#2f3a3b] hover:border-[#007b83]/60 disabled:opacity-40"
           >
             ← Back
           </button>
@@ -380,7 +380,7 @@ export default function BlueprintWizard({ initialService }: { initialService: Se
             <button
               type="button"
               onClick={next}
-              className="rounded-md bg-amber-400 px-6 py-2.5 text-sm font-semibold text-[#0b1120] hover:bg-amber-300"
+              className="rounded-md bg-[#006067] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#004d53]"
             >
               Continue →
             </button>
@@ -389,7 +389,7 @@ export default function BlueprintWizard({ initialService }: { initialService: Se
               type="button"
               onClick={submit}
               disabled={submitting}
-              className="rounded-md bg-amber-400 px-6 py-2.5 text-sm font-semibold text-[#0b1120] hover:bg-amber-300 disabled:opacity-60"
+              className="rounded-md bg-[#006067] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#004d53] disabled:opacity-60"
             >
               {submitting ? "Generating your blueprint…" : "Generate my blueprint →"}
             </button>
@@ -397,7 +397,7 @@ export default function BlueprintWizard({ initialService }: { initialService: Se
         </div>
       </div>
 
-      <p className="mt-4 text-center text-xs text-[#64748f]">
+      <p className="mt-4 text-center text-xs text-[#6e797a]">
         Demo prototype: submissions are stored for review in the leads inbox. No email is sent automatically.
       </p>
     </div>

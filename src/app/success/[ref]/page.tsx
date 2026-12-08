@@ -12,7 +12,7 @@ async function ResultWithParams({ params }: { params: Params }) {
 
 export default function SuccessPage({ params }: { params: Params }) {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-3xl px-4 py-16 sm:px-6"><p className="text-[#94a3c0]" role="status">Loading your blueprint…</p></div>}>
+    <Suspense fallback={<div className="mx-auto max-w-3xl px-4 py-16 sm:px-6"><p className="text-[#3e494a]" role="status">Loading your blueprint…</p></div>}>
       <ResultWithParams params={params} />
     </Suspense>
   );

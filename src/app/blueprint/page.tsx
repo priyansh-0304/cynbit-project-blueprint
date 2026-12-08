@@ -21,7 +21,7 @@ async function WizardWithParams({ searchParams }: { searchParams: SearchParams }
 
 export default function BlueprintPage({ searchParams }: { searchParams: SearchParams }) {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-3xl px-4 py-16 sm:px-6"><p className="text-[#94a3c0]" role="status">Loading blueprint builder…</p></div>}>
+    <Suspense fallback={<div className="mx-auto max-w-3xl px-4 py-16 sm:px-6"><p className="text-[#3e494a]" role="status">Loading blueprint builder…</p></div>}>
       <WizardWithParams searchParams={searchParams} />
     </Suspense>
   );

@@ -1,29 +1,38 @@
 @import "tailwindcss";
 
+/* Brand tokens sampled from cynbit.in's own CSS variables:
+   primary deep teal #006067, surface #f7fafa, ink #181c1d,
+   tertiary amber-brown #986400, fonts Plus Jakarta Sans + Manrope. */
 :root {
-  --background: #0b1120;
-  --foreground: #e8edf7;
+  --background: #f7fafa;
+  --foreground: #181c1d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-body);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2 {
+  font-family: var(--font-headline), var(--font-body), sans-serif;
 }
 
 ::selection {
-  background: #fbbf24;
-  color: #0b1120;
+  background: #006067;
+  color: #ffffff;
 }
 
 /* Visible, consistent focus for keyboard users (WCAG 2.4.7) */
 :focus-visible {
-  outline: 2px solid #fbbf24;
+  outline: 2px solid #006067;
   outline-offset: 2px;
 }
