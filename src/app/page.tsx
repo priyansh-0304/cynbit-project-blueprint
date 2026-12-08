@@ -32,7 +32,7 @@ export default function Home() {
           <p className="mt-5 max-w-2xl text-lg text-[#3e494a]">
             Today, every “Inquire” button on cynbit.in/services lands on the same generic form —
             name, email, an optional company, and a blank message box. The visitor gets nothing
-            back. This prototype turns that dead end into a <strong className="text-white">guided blueprint</strong>:
+            back. This prototype turns that dead end into a <strong className="font-semibold text-[#006067]">guided blueprint</strong>:
             qualified answers in, an instant scoped plan out.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
